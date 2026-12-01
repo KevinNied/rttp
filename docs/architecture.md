@@ -40,6 +40,8 @@ Supabase.
   rutinas personales o creadas por un coach.
 - `workout/workout-session.ts`: tipos y cálculos de la sesión de entrenamiento
   (cronómetro, descanso, registros por sesión).
+- `workout/workout-navigation.ts`: destinos del mapa, decisiones sobre series
+  pendientes y búsqueda del siguiente paso sin cerrar con pendientes anteriores.
 - `workout/workout-activity.ts`: series completadas u omitidas que se guardan en
   el historial.
 - `user/user-normalization.ts`: normalización de los usuarios de prueba.

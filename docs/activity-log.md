@@ -111,9 +111,33 @@ la barra de estado y su efecto visual nativo. En escritorio se conserva la
 distribución sin ese margen extra. El contenido sigue desplazándose dentro de
 la rutina, sin agregar otra capa de blur ni cambiar el modo de instalación.
 
-Durante la ejecución, la vista general resume el avance por ejercicio y, en
-circuitos o rutinas mixtas, también por bloque,
-sin interrumpir el cronómetro. Un ejercicio temporalmente no disponible puede
+Durante la ejecución, la vista general funciona como mapa por ejercicio y, en
+circuitos o rutinas mixtas, también por bloque, sin interrumpir el cronómetro.
+Al tocar un destino se abre su primera serie pendiente; si está todo resuelto,
+se abre la primera serie para revisar, sin reactivar registros.
+
+Si el destino está más adelante y quedan series pendientes entre la posición
+actual y ese destino, el mapa informa cuántos ejercicios y series se dejan atrás,
+incluidas las series pendientes del ejercicio actual. El atleta elige
+**Hacerlas después**, **Omitirlas en esta sesión** o **Cancelar**. No se altera
+ninguna serie completada u omitida. Cancelar vuelve al mapa sin cambios; cerrar
+el mapa tampoco confirma ninguna acción. Volver hacia atrás no necesita
+confirmación ni altera los ejercicios intermedios.
+
+En circuitos se respeta el orden compilado de las rondas: solo se afectan las
+series anteriores al punto elegido, nunca las rondas futuras. Seleccionar un
+ejercicio o bloque pospuesto lo retoma desde ese momento; los demás pendientes
+conservan su lugar para el final. El salto abre la tarjeta del ejercicio elegido,
+incluso si el circuito usa normalmente vista rápida, y cancela el descanso al
+cambiar de serie. No completa series ni propaga valores desde una serie sin
+completar. Posición y decisiones sobreviven a una recarga por la recuperación
+existente de la sesión.
+
+La navegación revisa todos los pendientes, incluidos los que quedaron antes de
+la posición actual, antes de permitir el cierre. Primero continúa las series
+regulares y después recupera las pospuestas.
+
+Un ejercicio temporalmente no disponible puede
 posponerse: sus series pendientes se conservan sin marcarlas como omitidas y
 vuelven a incorporarse al final de la rutina. Si el atleta decide omitirlas de
 forma definitiva, debe usar una de las acciones de salto explícitas.

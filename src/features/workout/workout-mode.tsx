@@ -29,6 +29,14 @@ import {
 import { pasosDeRutina } from "@/domain/routine/routine-steps";
 import { isSequentialRoutine } from "@/domain/routine/routine-structure";
 import {
+  applyWorkoutJump,
+  findPendingWorkoutStepIndex,
+  nextWorkoutStepIndex,
+  PassedSetsAction,
+  planWorkoutJump,
+  WorkoutMapTarget,
+} from "@/domain/workout/workout-navigation";
+import {
   carryForwardSetResults,
   RestTimerState,
   TrainingSetRecord,
@@ -119,29 +127,16 @@ export function WorkoutMode({
     idsOmitidos: ReadonlySet<string> = new Set(),
     pospuestos = false,
   ) {
-    for (let index = desde; index < pasos.length; index += 1) {
-      const candidato = pasos[index];
-      const candidatoRecord = registros[candidato.stepId];
-      if (
-        !idsOmitidos.has(candidato.stepId) &&
-        !candidatoRecord?.completed &&
-        !candidatoRecord?.skipped &&
-        Boolean(candidatoRecord?.deferred) === pospuestos
-      ) {
-        return index;
-      }
-    }
-    return -1;
+    return findPendingWorkoutStepIndex(
+      pasos, registros, desde, idsOmitidos, pospuestos,
+    );
   }
 
   function siguienteIndiceDeFlujo(
     desde: number,
     idsOmitidos: ReadonlySet<string> = new Set(),
   ) {
-    const siguienteRegular = siguienteIndiceDisponible(desde, idsOmitidos);
-    return siguienteRegular >= 0
-      ? siguienteRegular
-      : siguienteIndiceDisponible(0, idsOmitidos, true);
+    return nextWorkoutStepIndex(pasos, registros, desde, idsOmitidos);
   }
 
   const proximoIndice = siguienteIndiceDeFlujo(
@@ -333,9 +328,42 @@ export function WorkoutMode({
     avanzarConEstado(true);
   }
 
+  function navegarDesdeMapa(
+    target: WorkoutMapTarget,
+    action?: PassedSetsAction,
+  ) {
+    const plan = planWorkoutJump(pasos, registros, indiceActivo, target);
+    if (!plan || (plan.passedPendingSteps.length > 0 && !action)) {
+      console.error("Invalid workout map navigation", { target, action });
+      setMensaje("No pudimos abrir ese destino. Volvé a intentarlo.");
+      return false;
+    }
+
+    const cambiaSerie = plan.destinationIndex !== indiceActivo;
+    setRegistros((actuales) =>
+      applyWorkoutJump(
+        plan.destinationIndex > indiceActivo
+          ? trasladarResultadosALaSiguienteSerie(actuales)
+          : actuales,
+        plan,
+        action,
+      ),
+    );
+    if (cambiaSerie) setRestTimer(null);
+    setIndiceActivo(plan.destinationIndex);
+    setVistaCalentamiento("tarjetas");
+    setDragX(0);
+    setMensaje("");
+    return true;
+  }
+
   function omitir(alcance: "serie" | "ejercicio" | "seccion") {
     const objetivos = pasos.filter((item, index) => {
-      if (index < indiceActivo) return false;
+      if (
+        index < indiceActivo ||
+        registros[item.stepId]?.completed ||
+        registros[item.stepId]?.skipped
+      ) return false;
       if (alcance === "serie") return index === indiceActivo;
       if (alcance === "ejercicio") return item.id === paso.id;
       return item.sectionId === paso.sectionId;
@@ -400,14 +428,19 @@ export function WorkoutMode({
       return siguientes;
     });
 
-    const siguienteRegular = siguienteIndiceDisponible(
+    const siguientePosterior = siguienteIndiceDisponible(
       indiceActivo + 1,
       idsPospuestos,
     );
+    const siguienteRegular = siguientePosterior >= 0
+      ? siguientePosterior
+      : siguienteIndiceDisponible(0, idsPospuestos);
     const primerPospuesto = pasos.findIndex(
       (item) =>
-        idsPospuestos.has(item.stepId) ||
-        Boolean(registros[item.stepId]?.deferred),
+        !registros[item.stepId]?.completed &&
+        !registros[item.stepId]?.skipped &&
+        (idsPospuestos.has(item.stepId) ||
+          Boolean(registros[item.stepId]?.deferred)),
     );
     setIndiceActivo(
       siguienteRegular >= 0 ? siguienteRegular : Math.max(0, primerPospuesto),
@@ -577,6 +610,7 @@ export function WorkoutMode({
               registros={registros}
               registrosResueltos={registrosResueltos}
               registrosPospuestos={registrosPospuestos}
+              onNavigate={navegarDesdeMapa}
             />
           </div>
         </div>
