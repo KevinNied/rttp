@@ -160,6 +160,20 @@ para limitar y ubicar los diálogos y las hojas sin tapar sus acciones.
 La ejecución sigue ocupando `100dvh`: el margen se incorpora dentro de esa
 altura para preservar el scroll y la navegación inferior.
 
+En el inicio del atleta, el estado sin entrenamiento prioritario usa una tarjeta
+compacta en móvil para no desplazar la semana debajo del dock. El scroll sigue
+disponible en pantallas bajas o con contenido adicional, con la reserva inferior
+del shell.
+
+### Estado PWA en Perfil
+
+`infrastructure/browser/app-display-mode.ts` consulta el modo de visualización y
+la señal `navigator.standalone` de iOS, y observa los cambios de modo. El hook de
+aplicación expone un estado inicial de comprobación compatible con SSR.
+Perfil muestra el contexto de la ventana actual, no un supuesto inventario de
+instalaciones del dispositivo. No persiste ese estado ni solicita permisos de
+notificación; los envíos siguen pendientes según el backlog.
+
 ## Reglas al extender
 
 - Una regla nueva de rutina o de entrenamiento vive en `src/domain` y se prueba

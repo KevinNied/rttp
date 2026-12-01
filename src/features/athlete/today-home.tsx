@@ -312,8 +312,8 @@ export function HomeHoy({
   }
 
   return (
-    <div className={desktopPageShellClassName}>
-      <header className="mb-6">
+    <div className={cn(desktopPageShellClassName, "py-4 md:py-10 xl:py-12")}>
+      <header className="mb-4 md:mb-6">
         <div className={pageEyebrowClassName}>
           {fechaHoy.charAt(0).toUpperCase() + fechaHoy.slice(1)}
         </div>
@@ -332,37 +332,25 @@ export function HomeHoy({
         {entrenamientoPrioritario ? (
           renderPrimaryWorkout(entrenamientoPrioritario)
         ) : (
-          <Card variant="hero">
-            <CardContent className="p-6 md:p-8">
-              {diaCompletado ? (
-                <div className="flex items-center gap-3 text-info dark:text-primary">
-                  <div
-                    aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10"
-                  >
-                    <CheckCircle2 className="size-5" />
-                  </div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.16em]">
-                    Día completado
-                  </div>
-                </div>
-              ) : (
-                <div className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-info dark:text-primary">
-                  <Dumbbell className="size-5" />
-                </div>
-              )}
-              <div className={cn("max-w-xl", diaCompletado ? "mt-3" : "mt-5")}>
-                {!diaCompletado && (
-                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-info dark:text-primary">
-                    Hoy
-                  </div>
-                )}
-                <h2
-                  className={cn(
-                    "text-2xl font-medium tracking-[-0.03em]",
-                    !diaCompletado && "mt-2",
-                  )}
+          <Card variant="hero" className="py-0 md:py-4">
+            <CardContent className="p-4 md:p-8">
+              <div className="flex items-center gap-3 text-info dark:text-primary">
+                <div
+                  aria-hidden="true"
+                  className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 md:size-9"
                 >
+                  {diaCompletado ? (
+                    <CheckCircle2 className="size-5" />
+                  ) : (
+                    <Dumbbell className="size-5" />
+                  )}
+                </div>
+                <div className="text-xs font-semibold uppercase tracking-[0.16em]">
+                  {diaCompletado ? "Día completado" : "Hoy"}
+                </div>
+              </div>
+              <div className="mt-3 max-w-xl">
+                <h2 className="text-xl font-medium tracking-[-0.03em] md:text-2xl">
                   {diaCompletado
                     ? "Tu entrenamiento ya está hecho"
                     : rutinasDisponibles.length === 0
@@ -378,9 +366,9 @@ export function HomeHoy({
                 </p>
               </div>
               {!soloLectura && (
-                <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row md:mt-6">
                   <Button
-                    className="rounded-full"
+                    className="h-11 rounded-full"
                     onClick={() => navigate("/routines")}
                   >
                     {rutinasDisponibles.length === 0
@@ -390,7 +378,7 @@ export function HomeHoy({
                   </Button>
                   <Button
                     variant="outline"
-                    className="rounded-full"
+                    className="h-11 rounded-full"
                     onClick={() =>
                       navigate(
                         completadosDeHoy.length > 0
@@ -511,7 +499,7 @@ export function HomeHoy({
       )}
 
       <section
-        className="mt-5 rounded-3xl border border-border bg-app-panel p-4 shadow-sm md:p-6 dark:border-white/[0.08] dark:shadow-none"
+        className="mt-4 rounded-3xl border border-border bg-app-panel p-3 shadow-sm md:mt-5 md:p-6 dark:border-white/[0.08] dark:shadow-none"
         aria-labelledby="week-title"
       >
         <div className="flex items-end justify-between gap-4">

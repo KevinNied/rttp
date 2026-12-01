@@ -11,6 +11,7 @@ import {
   pageTitleClassName,
 } from "@/features/shared/page-shell";
 import { VersionLabel } from "@/features/shared/version-label";
+import { AppDeviceSettings } from "@/features/shared/app-device-settings";
 
 export function PerfilUsuario({
   usuario,
@@ -98,6 +99,8 @@ export function PerfilUsuario({
             </div>
           </CardContent>
         </Card>
+
+        <AppDeviceSettings />
 
         <div className="mt-auto pt-12 text-center xl:text-right">
           <VersionLabel />

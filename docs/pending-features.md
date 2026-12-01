@@ -25,6 +25,21 @@ Antes de desarrollar, hay que definir los flujos de acceso, la gestión de
 cuentas y permisos, y la transición de los perfiles existentes. El hito está
 priorizado, pero su alcance detallado todavía no está aprobado.
 
+## Recordatorios de entrenamientos
+
+La primera notificación prevista es un recordatorio de un entrenamiento de la
+agenda. Los envíos quedan pendientes del login real: cada dispositivo debe
+vincularse a una cuenta autenticada antes de guardar suscripciones Web Push.
+Todavía falta definir la anticipación, los entrenamientos sin horario, las zonas
+horarias, las preferencias por dispositivo y la cancelación al completar,
+reprogramar o eliminar una actividad.
+
+El alcance aprobado por ahora es informar en Perfil si RTTP está abierta como
+app o en el navegador, mostrar instrucciones para agregarla al inicio y presentar
+las notificaciones como «Próximamente». No se solicita permiso ni se crea una
+suscripción hasta contar con envíos reales. Una pestaña no puede afirmar que la
+app no está instalada en otra ventana.
+
 ## Progreso por ejercicio
 
 El alcance de la primera versión y su arquitectura base están aprobados.
